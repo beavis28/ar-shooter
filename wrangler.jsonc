@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ar-shooter",
+  "main": "worker.js",
+  "send_metrics": false,
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./public" },
+  "durable_objects": { "bindings": [{ "name": "ARENA", "class_name": "Arena" }] },
+  // 無料プランで使えるのはSQLite方式のDurable Objectのみ（保存機能自体は使っていない）
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Arena"] }]
+}
